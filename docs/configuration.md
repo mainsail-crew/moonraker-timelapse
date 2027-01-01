@@ -120,10 +120,13 @@ Absolute Y coordinates of the custom parkposition (Unit mm)
 ##### park_custom_pos_dz
 Relative Z coordinates of the custom parkposition (Unit mm)
 
-Note: after the frame was taken, the macro returns the printhead to the position
-where the print was paused: first X/Y at park height, then Z lowered in place.
-Set a Z hop with `park_custom_pos_dz` to keep the repositioning moves above
-already printed parts.
+Note: `park_custom_pos_dz` applies only to the `custom`, `x_only` and `y_only`
+positions. The corner positions (`front_left`, `front_right`, `back_left`,
+`back_right`) use no Z hop and `center` uses a fixed 1 mm hop; the resulting
+park height is also capped at the Z axis maximum. After the frame was taken the
+macro returns the printhead to where the print was paused — X/Y first at the
+park height, then Z lowered in place — so a Z hop keeps the repositioning moves
+above already printed parts.
 
 #### park_travel_speed
 Speed of the printhead movement while parking (Unit mm/s)
